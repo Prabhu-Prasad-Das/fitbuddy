@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Workout Plan - FitBuddy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        h1 {
+            color: #667eea;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+        
+        .user-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .info-item {
+            background: #f5f5f5;
+            padding: 12px;
+            border-radius: 10px;
+        }
+        
+        .info-label {
+            font-size: 12px;
+            color: #666;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .info-value {
+            font-size: 16px;
+            color: #333;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+        
+        .workout-plan {
+            white-space: pre-wrap;
+            line-height: 1.8;
+            color: #333;
+            font-size: 14px;
+        }
+        
+        .nutrition-tip {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            line-height: 1.6;
+        }
+        
+        .feedback-form {
+            margin-top: 20px;
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        button {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin-top: 10px;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+        }
+        
+        .back-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .back-link a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .success-badge {
+            background: #4caf50;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            display: inline-block;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            {% if updated %}
+            <div class="success-badge">✓ Plan Updated Successfully</div>
+            {% endif %}
+            
+            <h1>Your Personalized Workout Plan</h1>
+            
+            <div class="user-info">
+                <div class="info-item">
+                    <div class="info-label">Name</div>
+                    <div class="info-value">{{ username }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">User ID</div>
+                    <div class="info-value">{{ user_id }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Age</div>
+                    <div class="info-value">{{ age }} years</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Weight</div>
+                    <div class="info-value">{{ weight }} kg</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Goal</div>
+                    <div class="info-value">{{ goal }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Intensity</div>
+                    <div class="info-value">{{ intensity }}</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h1>📋 7-Day Workout Plan</h1>
+            <div class="workout-plan">{{ workout_plan }}</div>
+        </div>
+        
+        <div class="card">
+            <h1>🥗 Nutrition Tip</h1>
+            <div class="nutrition-tip">{{ nutrition_tip }}</div>
+        </div>
+        
+        <div class="card">
+            <h1>💬 Update Your Plan</h1>
+            <p style="color: #666; margin-bottom: 15px;">Have feedback? Let us know how to improve your plan.</p>
+            
+            <form action="/submit-feedback" method="post" class="feedback-form">
+                <input type="hidden" name="user_id" value="{{ user_id }}">
+                <textarea name="feedback" placeholder="E.g., Add more cardio, reduce intensity, include yoga..." required></textarea>
+                <button type="submit">Submit Feedback & Update Plan</button>
+            </form>
+        </div>
+        
+        <div class="back-link">
+            <a href="/">← Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Users - FitBuddy Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            color: white;
+            font-size: 32px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .user-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .user-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .user-name {
+            font-size: 22px;
+            font-weight: 700;
+            color: #667eea;
+        }
+        
+        .user-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .detail-item {
+            background: #f5f5f5;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+        
+        .detail-label {
+            color: #666;
+            font-weight: 600;
+            font-size: 11px;
+            text-transform: uppercase;
+        }
+        
+        .detail-value {
+            color: #333;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+        
+        .plan-section {
+            margin-top: 20px;
+        }
+        
+        .plan-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .plan-content {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 10px;
+            white-space: pre-wrap;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #555;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .no-plan {
+            color: #999;
+            font-style: italic;
+        }
+        
+        .back-link {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .back-link a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+        }
+        
+        .empty-state {
+            background: white;
+            border-radius: 20px;
+            padding: 60px 30px;
+            text-align: center;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>👥 All Users - Admin Dashboard</h1>
+        
+        {% if user_data %}
+            {% for item in user_data %}
+            <div class="user-card">
+                <div class="user-header">
+                    <div class="user-name">{{ item.user.username }}</div>
+                    <div style="color: #999; font-size: 14px;">ID: {{ item.user.user_id }}</div>
+                </div>
+                
+                <div class="user-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Age</div>
+                        <div class="detail-value">{{ item.user.age }} years</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Weight</div>
+                        <div class="detail-value">{{ item.user.weight }} kg</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Goal</div>
+                        <div class="detail-value">{{ item.user.goal }}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Intensity</div>
+                        <div class="detail-value">{{ item.user.intensity }}</div>
+                    </div>
+                </div>
+                
+                {% if item.plan %}
+                <div class="plan-section">
+                    <div class="plan-title">📋 Original Workout Plan</div>
+                    <div class="plan-content">{{ item.plan.original_plan }}</div>
+                </div>
+                
+                {% if item.plan.updated_plan %}
+                <div class="plan-section">
+                    <div class="plan-title">✏️ Updated Workout Plan</div>
+                    <div class="plan-content">{{ item.plan.updated_plan }}</div>
+                </div>
+                {% endif %}
+                
+                <div class="plan-section">
+                    <div class="plan-title">🥗 Nutrition Tip</div>
+                    <div class="plan-content">{{ item.plan.nutrition_tip }}</div>
+                </div>
+                {% else %}
+                <div class="no-plan">No workout plan generated yet</div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        {% else %}
+        <div class="empty-state">
+            <h2>No users found</h2>
+            <p>Start by creating your first workout plan!</p>
+        </div>
+        {% endif %}
+        
+        <div class="back-link">
+            <a href="/">← Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>
